@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Catalog | RAP Distribution Sdn Bhd</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding-bottom:100px;font-family:"proxima-nova","Proxima Nova","Figtree",Arial,sans-serif;background:#f7f6f3;color:#2b2f36;line-height:1.65}
+  header{background:#fff;border-bottom:1px solid #e3e1dc}
+  .wrap{max-width:1160px;margin:auto;padding:28px 32px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .company{font-size:18px;font-weight:600;color:#6b7078}
+  h1{margin:0;font-size:38px;font-weight:800;letter-spacing:1px;line-height:1.2;color:#1f2a3a}
+  .logo{margin-left:auto;width:320px;max-width:100%;height:120px;object-fit:cover}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  input,select,button{padding:12px 18px;font:inherit;border:1px solid #d5d3cd;border-radius:6px;background:#fff;color:#2b2f36}
+  #search{flex:1;min-width:240px}
+  button{cursor:pointer;font-weight:600}
+  button.active{background:#1f2a3a;border-color:#1f2a3a;color:#fff}
+  h2{margin:32px 0 24px;font-size:24px;font-weight:700;color:#1f2a3a;border-bottom:1px solid #d5d3cd;padding-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:32px}
+  .card{background:#fff;border:1px solid #e3e1dc;border-radius:8px;overflow:hidden}
+  .photo{position:relative;height:250px;padding:20px;display:flex;align-items:center;justify-content:center;color:#999;border-bottom:1px solid #eeece7}
+  .photo img{width:100%;height:100%;object-fit:contain}
+  .carousel{padding:16px 50px 36px}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+  .prev{left:10px}
+  .next{right:10px}
+  .color{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:#6b7078}
+  .info{padding:24px 28px}
+  .series{font-size:13px;color:#7a6a52;text-transform:uppercase;letter-spacing:1px}
+  h3{margin:4px 0 16px;font-size:21px;font-weight:700;color:#1f2a3a}
+  ul{margin:0;padding-left:18px;font-size:15px}
+  li{margin-bottom:8px}
+  .price{margin-top:18px;font-size:22px;font-weight:800;color:#1f2a3a}
+  .note{font-size:13px;color:#6b7078}
+  .whatsapp{position:fixed;right:24px;bottom:24px;width:60px;height:60px}
+  .whatsapp img{width:100%;height:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="company">RAP Distribution Sdn Bhd</div>
+      <h1>PRODUCT CATALOG</h1>
+    </div>
+    <img class="logo" src="https://download.logo.wine/logo/Roland_Corporation/Roland_Corporation-Logo.wine.png" alt="Roland">
+  </div>
+</header>
+
+<div class="wrap controls">
+  <input id="search" placeholder="Search by model or feature">
+  <div id="filters"></div>
+  <select id="sort">
+    <option value="default">Featured</option>
+    <option value="name">Name (A-Z)</option>
+    <option value="low">Amp power: low to high</option>
+    <option value="high">Amp power: high to low</option>
+  </select>
+</div>
+<main class="wrap" id="catalog"></main>
+<div class="wrap note">Prices are in RM as of 15 August 2026. Prices and specifications are subject to change without notice. Please contact us to confirm availability.</div>
+
+<a class="whatsapp" target="_blank" aria-label="Chat on WhatsApp"
+   href="https://wa.me/60169208727?text=Hi%2C%20I%27m%20interested%20in%20a%20product%20from%20your%20catalog.">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+// Shared start of most image links
+const gal = "https://static.roland.com/assets/images/products/gallery/";
+const prod = "https://static.roland.com/products/";
+
+// AMPLIFIERS: brand, model, series, watts, features (split by |), image link, price
+const amps = [
+ ["BOSS","KATANA-50 Gen 3","Katana",50,'50 watts, 1 x 12" custom speaker|Clean, Pushed, Crunch, Lead, Brown and Acoustic characters|Power Control for lower-volume playing|Built-in BOSS effects|Deep editing with BOSS Tone Studio|USB-C for recording|Optional Bluetooth adaptor support',prod+"katana_gen_3_series/images/katana-50/img_gallery_50_02.jpg","RM1,800"],
+ ["BOSS","KATANA-50 EX Gen 3","Katana",50,'50 watts, 1 x 12" custom speaker|Expanded connections for stage use|Multiple amp characters with variations|Power Control for lower-volume playing|Built-in BOSS effects|Effects loop for external pedals|Deep editing with BOSS Tone Studio',prod+"katana_gen_3_series/images/katana-50_ex/img_gallery_50_ex_01.jpg","RM2,090"],
+ ["BOSS","KATANA-100 Gen 3","Katana",100,'100 watts, 1 x 12" custom speaker|Multiple amp characters with variations|Power Control for lower-volume playing|Built-in BOSS effects|Effects loop for external pedals|Deep editing with BOSS Tone Studio|USB-C for recording',prod+"katana_gen_3_series/images/katana-100/img_gallery_100_01.jpg","RM2,390"],
+ ["BOSS","KATANA-100/212 Gen 3","Katana",100,'100 watts, 2 x 12" custom speakers|Full, wide sound for larger stages|Multiple amp characters with variations|Power Control for lower-volume playing|Built-in BOSS effects|Effects loop for external pedals|Deep editing with BOSS Tone Studio',prod+"katana_gen_3_series/images/katana-100_212/img_gallery_100_212_01.jpg","RM2,890"],
+ ["BOSS","KATANA-Artist Gen 3","Katana",100,'100 watts, 1 x 12" Waza speaker|Premium cabinet design|Multiple amp characters with variations|Power Control for lower-volume playing|Built-in BOSS effects|Effects loop and line output|Deep editing with BOSS Tone Studio',prod+"katana_gen_3_series/images/katana_artist/img_gallery_artist_01.jpg","RM3,500"],
+ ["BOSS","KATANA-Artist Head Gen 3","Katana",100,'100-watt amplifier head|Artist-level features in a head format|Connects to external speaker cabinets|Multiple amp characters with variations|Power Control for lower-volume playing|Built-in BOSS effects|Deep editing with BOSS Tone Studio',prod+"katana_gen_3_series/images/katana_artist_head/img_gallery_artist_head_01.jpg","RM3,300"],
+ ["BOSS","KATANA Head Gen 3","Katana",100,'100-watt amplifier head|Built-in 5" speaker for practice|Output for external speaker cabinets|Multiple amp characters with variations|Built-in BOSS effects|Deep editing with BOSS Tone Studio',prod+"katana_gen_3_series/images/katana_head/img_gallery_head_01.jpg","RM2,290"],
+ ["BOSS","Nextone Artist","Nextone",80,'80 watts, 1 x 12" Waza speaker|Tube Logic design for tube-like response|Selectable power tube characters|Clean and Lead channels|Power Control for lower-volume playing|Built-in effects|Effects loop and line output',gal+"nextone_artist_angle_gal.jpg","RM4,290"],
+ ["BOSS","Nextone Stage","Nextone",40,'40 watts, 1 x 12" speaker|Tube Logic design for tube-like response|Selectable power tube characters|Clean and Lead channels|Power Control for lower-volume playing|Built-in boost, delay and reverb',gal+"nextone_stage_angle_gal.jpg","RM3,090"],
+ ["BOSS","CUBE Street II","CUBE",10,'10 watts stereo, 2 x 6.5" speakers|Runs on AA batteries|Separate mic and guitar/instrument channels|Built-in effects and reverb|Aux input for backing tracks|Line output|Ideal for busking',
+  [["Red",prod+"cube_street_2/image/cube_street_2_red_angle_gal.jpg"],
+   ["Black",prod+"cube_street_2/image/cube_street_2_angle_gal.jpg"]],"RM2,090"],
+ ["BOSS","KATANA-MINI","Portable",7,'7 watts, 1 x 4" speaker|Brown, Crunch and Clean amp types|Three-band tone controls|Built-in delay|Runs on AA batteries|Aux input and headphone output',prod+"katana-mini/image/katana-mini_02_gal.jpg","RM600"],
+ ["BOSS","KATANA-MINI X","Portable",10,'10-watt portable amplifier|Katana amp sounds in a compact body|Built-in effects|Rechargeable battery|Built-in tuner|Headphone output',prod+"katana-mini_x/image/katana-mini_x_angle_gal.jpg","RM900"],
+ ["BOSS","KATANA:GO","Portable",0,'Pocket-sized headphone amplifier|Katana amp sounds and BOSS effects|Bluetooth audio for playing along|Rechargeable battery|Built-in tuner and display|USB-C audio interface|BOSS Tone Studio app support',prod+"katana-go/image/katana-go_gal_01.jpg","RM690"],
+ ["BOSS","Acoustic Singer Live LT","Acoustic",60,'60-watt acoustic amplifier|Separate vocal and guitar channels|Acoustic Resonance for natural pickup tone|Built-in ambience effects|Anti-feedback control|Line output|Ideal for singer-guitarists',gal+"acoustic_singer_live_lt_angle_gal.jpg","RM2,390"],
+ ["BOSS","Acoustic Singer Live","Acoustic",60,'60-watt acoustic amplifier|Separate vocal and guitar channels|Acoustic Resonance for natural pickup tone|Vocal harmony effect|Built-in looper|Anti-feedback control|Line output',gal+"acoustic_singer_live_D_gal.jpg","RM3,190"],
+ ["BOSS","Acoustic Singer Pro","Acoustic",120,'120-watt acoustic amplifier|Separate vocal and guitar channels|Acoustic Resonance for natural pickup tone|Vocal harmony effect|Built-in looper|Anti-feedback control|Line outputs for connecting to a PA',gal+"acoustic_singer_pro_D_gal.jpg","RM4,390"],
+ ["Roland","CUBE-10GX","CUBE",10,'10 watts, 1 x 8" speaker|Compact and simple to use|Selectable amp tones|Built-in effects|CUBE Kit app support|Aux input for playing along|Headphone output',gal+"cube-10gx_angle_gal.jpg","RM590"],
+ ["Roland","CUBE Street EX","CUBE",50,'50 watts stereo, 2 x 8" speakers plus tweeters|Runs on AA batteries or AC adaptor|Four input channels for vocals and instruments|Built-in effects and reverb|Built-in tuner|Ideal for busking and small events',gal+"cube_street_ex_angle_2_gal.jpg","RM3,290"],
+ ["Roland","JC-22","Jazz Chorus",30,'30 watts stereo, 2 x 6.5" speakers|Signature Jazz Chorus clean tone|Stereo chorus and vibrato|Built-in reverb and distortion|Stereo effects loop|Line and headphone output|Compact for home and studio',gal+"jc-22_D_gal.jpg","RM2,590"],
+ ["Roland","JC-40","Jazz Chorus",40,'40 watts stereo, 2 x 10" speakers|Signature Jazz Chorus clean tone|Stereo chorus and vibrato|Built-in reverb and distortion|Stereo input and effects loop|Line and headphone output',gal+"jc_40_front_gal.jpg","RM3,790"],
+ ["Roland","JC-120","Jazz Chorus",120,'120 watts stereo, 2 x 12" speakers|Iconic Jazz Chorus clean tone|Stereo chorus and vibrato|Two channels|Built-in reverb and distortion|Effects loop|A long-standing stage and studio favourite',gal+"jc_120_front_gal.jpg","RM5,990"],
+ ["Roland","Blues Cube Hot","Blues Cube",30,'30 watts, 1 x 12" speaker|Tube Logic design|Warm, touch-sensitive response|Power Control for lower-volume playing|Clean and Crunch channels|Boost and reverb|USB and line output',gal+"bluescube_hot_angle_1_gal.jpg"],
+ ["Roland","Blues Cube Stage","Blues Cube",60,'60 watts, 1 x 12" speaker|Tube Logic design|Warm, touch-sensitive response|Power Control for lower-volume playing|Boost, tremolo and reverb|USB and line output',gal+"blues_cube_stage_angle_gal.jpg"]
+];
+
+// V-DRUMS: model, series, features (split by |), image link, price
+const vad = "V-Drums Acoustic Design";
+const drums = [
+ ["VAD716",vad,"Acoustic-style kit with wood shells|V71 sound module|Mesh drum heads|Electronic cymbals and hi-hat|Headphone practice|Suited to stage and studio",
+  [["Satin Walnut",gal+"vad716-sw_front_gal.jpg"],
+   ["Gloss Natural",gal+"vad716-gn_front_gal.jpg"],
+   ["Gloss Ebony",gal+"vad716-ge_front_gal.jpg"],
+   ["Gloss Cherry",gal+"vad716-gc_front_gal.jpg"],
+   ["Pearl White",gal+"vad716-pw_front_gal.jpg"]],"RM48,990"],
+ ["VAD516",vad,"Acoustic-style kit with wood shells|V51 sound module|Mesh drum heads|Electronic cymbals and hi-hat|Headphone practice|Suited to stage and home",prod+"vad_series/images/vad516_angle_gal.jpg","RM27,990"],
+ ["VAD316",vad,"Acoustic-style kit with wood shells|V31 sound module|Mesh drum heads|Electronic cymbals and hi-hat|Headphone practice",prod+"vad_series/images/vad316_angle_gal.jpg","RM16,990"],
+ ["TD716","V-Drums","V71 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",gal+"td716_front_gal.jpg","RM45,990"],
+ ["TD713","V-Drums","V71 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",gal+"td713_front_gal.jpg","RM34,990"],
+ ["TD516","V-Drums","V51 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",prod+"td516/images/td516_front_gal.jpg","RM18,990"],
+ ["TD513","V-Drums","V51 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",prod+"td513/images/td513_front_gal.jpg","RM13,990"],
+ ["TD316","V-Drums","V31 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",prod+"td316/images/td316_front_gal.jpg","RM9,990"],
+ ["TD313","V-Drums","V31 sound module|Mesh drum pads|Electronic cymbals and hi-hat|Rack-mounted kit|Headphone practice",prod+"td313/images/td313_front_gal.jpg","RM8,190"],
+ ["TD-07DMK2","V-Drums","Compact kit for home practice|Mesh drum pads|TD-07 series sound module|Headphone practice",prod+"td-07dmk2/images/td-07dmk2_back_gal.jpg","RM4,490"],
+ ["TD-07KV2","V-Drums","Compact kit for home practice|Mesh drum pads|TD-07 series sound module|Headphone practice",prod+"td-07kv2/images/td-07kv2_back_gal.jpg","RM6,290"],
+ ["TD-02K","V-Drums","Entry-level compact kit|Rubber drum pads|TD-02 sound module|Built-in coaching functions|Headphone output|USB connection for MIDI",gal+"td-02k_front_gal.jpg","RM2,290"],
+ ["TD-02KV","V-Drums","Entry-level compact kit|Mesh-head snare pad|TD-02 sound module|Built-in coaching functions|Headphone output|USB connection for MIDI",gal+"td-02kv_front_gal.jpg","RM3,290"]
+];
+
+const products = [
+  ...amps.map(([brand,model,series,watts,features,image="",price=""]) =>
+    ({section:brand+" Amplifiers",brand,model,series,watts,features:features.split("|"),image,price})),
+  ...drums.map(([model,series,features,image="",price=""]) =>
+    ({section:"V-Drums",brand:"Roland",model,series,watts:0,features:features.split("|"),image,price,
+      note:"Accessories not included"}))
+];
+
+const sections = ["BOSS Amplifiers","Roland Amplifiers","V-Drums"];
+let selected = "All";
+const $ = id => document.getElementById(id);
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+
+function nextImage(img){
+  const next = {jpg:"png", png:"webp"}[img.src.split(".").pop()];
+  if(next && img.dataset.file) img.src = img.dataset.file + "." + next;
+  else img.parentNode.textContent = "Photo coming soon";
+}
+
+// colour slider
+function slide(button, step){
+  const box = button.parentNode;
+  const colors = products.find(p => p.model === box.dataset.model).image;
+  const i = (Number(box.dataset.index) + step + colors.length) % colors.length;
+  box.dataset.index = i;
+  box.querySelector("img").src = colors[i][1];
+  box.querySelector("img").alt = box.dataset.model + " " + colors[i][0];
+  box.querySelector(".color").textContent = colors[i][0];
+}
+
+["All",...sections].forEach(name=>{
+  const b = document.createElement("button");
+  b.textContent = name;
+  if(name==="All") b.className="active";
+  b.onclick = ()=>{
+    selected = name;
+    document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));
+    render();
+  };
+  $("filters").append(b," ");
+});
+
+function photo(p){
+  if(Array.isArray(p.image)){
+    return `<div class="photo carousel" data-model="${p.model}" data-index="0">
+      <button class="arrow prev" aria-label="Previous colour" onclick="slide(this,-1)">&#8249;</button>
+      <img src="${p.image[0][1]}" alt="${p.model} ${p.image[0][0]}">
+      <button class="arrow next" aria-label="Next colour" onclick="slide(this,1)">&#8250;</button>
+      <span class="color">${p.image[0][0]}</span>
+    </div>`;
+  }
+  const file = "images/" + slug(p.model);
+  return `<div class="photo"><img src="${p.image || file+".jpg"}" data-file="${p.image ? "" : file}" onerror="nextImage(this)" alt="${p.brand} ${p.model}"></div>`;
+}
+
+function card(p){
+  return `<article class="card">
+    ${photo(p)}
+    <div class="info">
+      <div class="series">${p.series}</div>
+      <h3>${p.brand} ${p.model}</h3>
+      <ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+      ${p.price ? `<div class="price">${p.price}</div>` : ""}
+      ${p.note ? `<div class="note">${p.note}</div>` : ""}
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = $("search").value.toLowerCase().trim();
+  const s = $("sort").value;
+  const list = products.filter(p =>
+    (selected==="All" || p.section===selected) &&
+    `${p.section} ${p.brand} ${p.model} ${p.series} ${p.features.join(" ")}`.toLowerCase().includes(q));
+  if(s==="name") list.sort((a,b)=>a.model.localeCompare(b.model));
+  if(s==="low") list.sort((a,b)=>a.watts-b.watts);
+  if(s==="high") list.sort((a,b)=>b.watts-a.watts);
+  $("catalog").innerHTML = sections.map(title=>{
+    const group = list.filter(p=>p.section===title);
+    return group.length ? `<h2>${title}</h2><div class="grid">${group.map(card).join("")}</div>` : "";
+  }).join("") || "<p>No products found.</p>";
+}
+$("search").oninput = render;
+$("sort").onchange = render;
+render();
+</script>
+</body>
+</html>
