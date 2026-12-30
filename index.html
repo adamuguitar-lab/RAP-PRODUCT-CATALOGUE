@@ -138,6 +138,8 @@ const sections = ["BOSS Amplifiers","Roland Amplifiers","V-Drums"];
 let selected = "All";
 const $ = id => document.getElementById(id);
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+// for searching: ignore capital letters, spaces and symbols
+const clean = t => t.toLowerCase().replace(/[^a-z0-9]/g,"");
 
 function nextImage(img){
   const next = {jpg:"png", png:"webp"}[img.src.split(".").pop()];
@@ -195,11 +197,15 @@ function card(p){
 }
 
 function render(){
-  const q = $("search").value.toLowerCase().trim();
+  const typed = $("search").value;
+  const q = clean(typed);
+  const words = typed.split(/\s+/).map(clean);
   const s = $("sort").value;
-  const list = products.filter(p =>
-    (selected==="All" || p.section===selected) &&
-    `${p.section} ${p.brand} ${p.model} ${p.series} ${p.features.join(" ")}`.toLowerCase().includes(q));
+  const inSection = products.filter(p => selected==="All" || p.section===selected);
+  const text = p => clean(`${p.section} ${p.brand} ${p.model} ${p.series} ${p.features.join(" ")}`);
+  // first try the whole phrase, then each word in any order
+  let list = inSection.filter(p => text(p).includes(q));
+  if(!list.length) list = inSection.filter(p => words.every(w => text(p).includes(w)));
   if(s==="name") list.sort((a,b)=>a.model.localeCompare(b.model));
   if(s==="low") list.sort((a,b)=>a.watts-b.watts);
   if(s==="high") list.sort((a,b)=>b.watts-a.watts);
