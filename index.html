@@ -39,18 +39,19 @@
   .whatsapp{position:fixed;right:24px;bottom:24px;width:60px;height:60px}
   .whatsapp img{width:100%;height:100%}
 
-  /* mobile view */
+  /* mobile view: everything centred */
   @media (max-width:700px){
-    .wrap{padding:18px 16px}
-    header .wrap{flex-wrap:nowrap;gap:0;padding:12px 4vw}
-    .company{font-size:3.3vw;white-space:nowrap}
-    h1{font-size:5.2vw;letter-spacing:0;white-space:nowrap}
-    .logo{flex-shrink:0;width:40vw;height:15vw;max-width:none;margin-right:-5vw}
-    .controls{gap:10px}
-    #search,#sort{flex:none;width:100%;min-width:0;font-size:16px}
-    #filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-    #filters button{padding:10px 6px;font-size:14px}
+    .wrap{padding:18px 16px;text-align:center}
+    header .wrap{flex-direction:column;justify-content:center;gap:6px;padding:18px 16px 10px}
+    .company{font-size:15px}
+    h1{font-size:28px;letter-spacing:0;white-space:nowrap}
+    .logo{margin:0 auto;width:240px;height:90px}
+    .controls{justify-content:center;gap:10px}
+    #search,#sort{flex:none;width:100%;min-width:0;font-size:16px;text-align:center;text-align-last:center}
+    #filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+    #filters button{padding:10px 14px;font-size:14px}
     h2{margin-top:8px;font-size:21px}
+    ul{list-style:none;padding:0}
   }
 </style>
 </head>
