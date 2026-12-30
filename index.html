@@ -43,7 +43,8 @@
   .info{padding:24px 28px}
   .series{font-size:13px;color:#7a6a52;text-transform:uppercase;letter-spacing:1px;font-weight:600}
   h3{margin:4px 0 16px;font-size:21px;font-weight:700;color:#1f2a3a}
-  .tones{display:inline-block;margin-bottom:14px;padding:3px 12px;background:#f1eee8;border-radius:20px;font-size:13px;font-weight:700;color:#1f2a3a}
+  .tones{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;padding:10px 14px;background:#f1eee8;border-radius:8px;font-size:14px;color:#1f2a3a}
+  .tones span{color:#7a6a52}
   ul{margin:0;padding-left:18px;font-size:15px}
   li{margin-bottom:8px}
   .price{margin-top:18px;font-size:22px;font-weight:800;color:#1f2a3a}
@@ -139,14 +140,34 @@ const gal = "https://static.roland.com/assets/images/products/gallery/";
 const prod = "https://static.roland.com/products/";
 const hp = prod+"hp700_series/specifications/images/spec_";
 
-// NUMBER OF TONES: type the number between the quotes. Empty ones are hidden.
+// SOUND ENGINES (shown as first bullet in the point list)
+const prModel = "Sound engine: Piano Reality Modeling";
+const prStandard = "Sound engine: Piano Reality Standard";
+const superNM = "Sound engine: SuperNATURAL Piano Modeling";
+const superN = "Sound engine: SuperNATURAL Piano";
+const panoReality = "Sound engine: Piano Reality";
+const fpE50Eng = "Sound engine: SuperNATURAL Piano + ZEN-Core";
+
+// NUMBER OF TONES (a piano not listed here shows no tones box)
 const tones = {
-  "GP-9M":"", "GP-9":"", "GP-6":"", "GP-3":"",
-  "LX-9":"", "LX-6":"", "LX-5":"", "Kiyola KF-20":"",
-  "HP704":"324", "HP702":"324",
-  "RP701":"324", "F701":"324",
-  "RP107":"", "F107":"",
-  "FP-40":"", "FP-10":"", "FP-E50":"", "GO:PIANO 88PX":""
+  "GP-9M":"324",
+  "GP-9":"324",
+  "GP-6":"324",
+  "GP-3":"285",
+  "LX-9":"324",
+  "LX-6":"324",
+  "LX-5":"324",
+  "Kiyola KF-20":"54",
+  "HP704":"324",
+  "HP702":"324",
+  "RP701":"324",
+  "RP107":"324",
+  "F701":"324",
+  "F107":"324",
+  "FP-40":"305",
+  "FP-10":"36",
+  "FP-E50":"1,018",
+  "GO:PIANO 88PX":"296"
 };
 
 // Grand piano photos (GP-9 uses the same photos as GP-9M)
@@ -159,8 +180,8 @@ const gp6White = prod+"gp-6/images/gallery/gp-6-pw_angle_open_gal.jpg";
 const pianoTypes = ["Grand Pianos","Upright Pianos","Portable Pianos","Stage Pianos"];
 
 // Shared features (RP701 & F701, RP107 & F107)
-const features701 = ['88 weighted keys with a realistic piano feel','SuperNATURAL piano sound','Built-in stereo speakers','Bluetooth audio and MIDI','Headphone practice'];
-const features107 = ['88 weighted keys with a realistic piano feel','SuperNATURAL piano sound','Built-in stereo speakers','Bluetooth connectivity','Headphone practice'];
+const features701 = [superN,'88 weighted keys with a realistic piano feel','Built-in stereo speakers','Bluetooth audio and MIDI','Headphone practice'];
+const features107 = [superN,'88 weighted keys with a realistic piano feel','Built-in stereo speakers','Bluetooth connectivity','Headphone practice'];
 
 const bench = "Matching bench provided";
 const freeBench = "Free bench included";
@@ -210,27 +231,27 @@ const products = [
   {category:"V-Drums",brand:"Roland",model:"TD-02KV",series:"TD Series",price:"RM3,290",note:"Accessories not included",image:gal+"td-02kv_front_gal.jpg",features:['Entry-level compact kit','Mesh-head snare pad','TD-02 sound module','Built-in coaching functions','Headphone output','USB connection for MIDI']},
 
   // Digital Pianos: Grand (each colour is: name, photo, price, note)
-  {category:"Digital Pianos",brand:"Roland",model:"GP-9M",series:"Grand Pianos",price:"RM88,000",image:[["Polished Black",gp9Black,"RM88,000"],["Polished White",gp9White,"RM93,000"]],features:['Flagship digital grand piano','Moving keys for self-playing performances','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI']},
-  {category:"Digital Pianos",brand:"Roland",model:"GP-9",series:"Grand Pianos",price:"RM45,990",image:[["Polished Black",gp9Black,"RM45,990"],["Polished White",gp9White,"RM47,990"]],features:['Premium digital grand piano','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"GP-6",series:"Grand Pianos",price:"RM24,990",image:[["Polished Black",gp6Black,"RM24,990"],["Polished White",gp6White,"RM25,990"]],features:['Elegant digital grand piano','PureAcoustic Piano Modeling sound','Responsive progressive hammer-action keyboard','Multi-speaker system for rich sound','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"GP-3",series:"Grand Pianos",price:"RM13,990",note:"Price for Polished Black",image:gal+"gp-3_angle_gal.jpg",features:['Compact digital grand piano','SuperNATURAL piano sound','Responsive progressive hammer-action keyboard','Built-in speaker system','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-9M",series:"Grand Pianos",price:"RM88,000",image:[["Polished Black",gp9Black,"RM88,000"],["Polished White",gp9White,"RM93,000"]],features:[prModel,'Flagship digital grand piano','Moving keys for self-playing performances','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-9",series:"Grand Pianos",price:"RM45,990",image:[["Polished Black",gp9Black,"RM45,990"],["Polished White",gp9White,"RM47,990"]],features:[prModel,'Premium digital grand piano','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-6",series:"Grand Pianos",price:"RM24,990",image:[["Polished Black",gp6Black,"RM24,990"],["Polished White",gp6White,"RM25,990"]],features:[prModel,'Elegant digital grand piano','Responsive progressive hammer-action keyboard','Multi-speaker system for rich sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-3",series:"Grand Pianos",price:"RM13,990",note:"Price for Polished Black",image:gal+"gp-3_angle_gal.jpg",features:[prStandard,'Compact digital grand piano','Responsive progressive hammer-action keyboard','Built-in speaker system','Bluetooth audio and MIDI','Headphone practice']},
 
   // Digital Pianos: Upright (an empty price "" shows no price for that colour)
-  {category:"Digital Pianos",brand:"Roland",model:"LX-9",series:"Upright Pianos",price:"RM24,990",image:[["Polished Ebony",gal+"lx-9-pe_angle_left_gal.jpg","RM24,990"],["Charcoal Black",gal+"lx-9-ch_angle_left_gal.jpg","RM19,990"],["Polished White",gal+"lx-9-pw_angle_left_gal.jpg","RM24,990"]],features:['Flagship upright digital piano','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"LX-6",series:"Upright Pianos",price:"RM17,990",image:[["Polished Ebony",prod+"lx-6/images/lx-6_color_picker_pe.jpg","RM17,990"],["Charcoal Black",prod+"lx-6/images/lx-6_color_picker_ch.jpg","RM14,990"],["Dark Rosewood",prod+"lx-6/images/lx-6_color_picker_dr.jpg","RM14,990"]],features:['Premium upright digital piano','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for rich sound','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"LX-5",series:"Upright Pianos",price:"RM12,990",image:[["Polished Ebony",prod+"lx-5/images/lx-5_color_picker_pe.jpg","RM12,990"],["Charcoal Black",prod+"lx-5/images/lx-5_color_picker_ch.jpg","RM10,990"],["Dark Rosewood",prod+"lx-5/images/lx-5_color_picker_dr.jpg","RM10,990"],["Light Oak",prod+"lx-5/images/lx-5_color_picker_la.jpg",""]],features:['Elegant upright digital piano','PureAcoustic Piano Modeling sound','Responsive progressive hammer-action keyboard','Multi-speaker system','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"Kiyola KF-20",series:"Upright Pianos",price:"RM22,990",image:[["Pure Oak",gal+"kiyola_kf-20-ko_angle_3_gal.jpg","RM22,990"],["Walnut",gal+"kiyola_kf-20-kw_angle_3_gal.jpg","RM22,990"],["Sheer White",gal+"kiyola_kf-20-ks_angle_3_gal.jpg","RM22,990"],["Celadon Green",gal+"kiyola_kf-20-kg_angle_3_gal.jpg","RM23,990"]],features:['Designer piano crafted with furniture maker Karimoku','Solid wood craftsmanship that suits home interiors','Weighted keys with a realistic piano feel','Built-in speaker system','Bluetooth connectivity','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"HP704",series:"Upright Pianos",price:"RM10,600",image:[["Dark Rosewood",hp+"hp704_hero_dark_rosewood.jpg","RM10,600"],["Charcoal Black",hp+"hp704_hero_charcoal_black.jpg","RM10,600"],["Polished Ebony",hp+"hp704_hero_polished_ebony.jpg",""],["Light Oak",hp+"hp704_hero_light_oak.jpg",""],["White",hp+"hp704_hero_white.jpg","RM10,600"]],features:['SuperNATURAL piano sound','PHA-50 keyboard with wood and moulded keys','Four-speaker system','Bluetooth audio and MIDI','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"HP702",series:"Upright Pianos",price:"RM8,600",image:[["Charcoal Black",hp+"hp702_hero_charcoal_black.jpg","RM8,600"],["Dark Rosewood",hp+"hp702_hero_dark_rosewood.jpg","RM8,600"],["White",hp+"hp702_hero_white.jpg","RM8,600"],["Light Oak",hp+"hp702_hero_light_oak.jpg",""]],features:['SuperNATURAL piano sound','PHA-4 Premium keyboard with escapement','Built-in stereo speakers','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"LX-9",series:"Upright Pianos",price:"RM24,990",image:[["Polished Ebony",gal+"lx-9-pe_angle_left_gal.jpg","RM24,990"],["Charcoal Black",gal+"lx-9-ch_angle_left_gal.jpg","RM19,990"],["Polished White",gal+"lx-9-pw_angle_left_gal.jpg","RM24,990"]],features:[prModel,'Flagship upright digital piano','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"LX-6",series:"Upright Pianos",price:"RM17,990",image:[["Polished Ebony",prod+"lx-6/images/lx-6_color_picker_pe.jpg","RM17,990"],["Charcoal Black",prod+"lx-6/images/lx-6_color_picker_ch.jpg","RM14,990"],["Dark Rosewood",prod+"lx-6/images/lx-6_color_picker_dr.jpg","RM14,990"]],features:[prModel,'Premium upright digital piano','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for rich sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"LX-5",series:"Upright Pianos",price:"RM12,990",image:[["Polished Ebony",prod+"lx-5/images/lx-5_color_picker_pe.jpg","RM12,990"],["Charcoal Black",prod+"lx-5/images/lx-5_color_picker_ch.jpg","RM10,990"],["Dark Rosewood",prod+"lx-5/images/lx-5_color_picker_dr.jpg","RM10,990"],["Light Oak",prod+"lx-5/images/lx-5_color_picker_la.jpg",""]],features:[prModel,'Elegant upright digital piano','Responsive progressive hammer-action keyboard','Multi-speaker system','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"Kiyola KF-20",series:"Upright Pianos",price:"RM22,990",image:[["Pure Oak",gal+"kiyola_kf-20-ko_angle_3_gal.jpg","RM22,990"],["Walnut",gal+"kiyola_kf-20-kw_angle_3_gal.jpg","RM22,990"],["Sheer White",gal+"kiyola_kf-20-ks_angle_3_gal.jpg","RM22,990"],["Celadon Green",gal+"kiyola_kf-20-kg_angle_3_gal.jpg","RM23,990"]],features:[prModel,'Designer piano crafted with furniture maker Karimoku','Solid wood craftsmanship that suits home interiors','Weighted keys with a realistic piano feel','Built-in speaker system','Bluetooth connectivity','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"HP704",series:"Upright Pianos",price:"RM10,600",image:[["Dark Rosewood",hp+"hp704_hero_dark_rosewood.jpg","RM10,600"],["Charcoal Black",hp+"hp704_hero_charcoal_black.jpg","RM10,600"],["Polished Ebony",hp+"hp704_hero_polished_ebony.jpg",""],["Light Oak",hp+"hp704_hero_light_oak.jpg",""],["White",hp+"hp704_hero_white.jpg","RM10,600"]],features:[superNM,'PHA-50 keyboard with wood and moulded keys','Four-speaker system','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"HP702",series:"Upright Pianos",price:"RM8,600",image:[["Charcoal Black",hp+"hp702_hero_charcoal_black.jpg","RM8,600"],["Dark Rosewood",hp+"hp702_hero_dark_rosewood.jpg","RM8,600"],["White",hp+"hp702_hero_white.jpg","RM8,600"],["Light Oak",hp+"hp702_hero_light_oak.jpg",""]],features:[superNM,'PHA-4 Premium keyboard with escapement','Built-in stereo speakers','Bluetooth audio and MIDI','Headphone practice']},
   {category:"Digital Pianos",brand:"Roland",model:"RP701",series:"Upright Pianos",price:"RM6,990",image:[["Dark Rosewood",gal+"rp701-dr_angle_gal.jpg","RM6,990"],["Contemporary Black",gal+"rp701-cb_angle_gal.jpg","RM6,990"],["Light Oak",gal+"rp701-la_angle_gal.jpg","RM7,690",bench],["White",gal+"rp701-wh_angle_gal.jpg","RM6,990"]],features:features701},
   {category:"Digital Pianos",brand:"Roland",model:"RP107",series:"Upright Pianos",price:"RM4,990",image:gal+"rp107_angle_left_open_gal.jpg",features:features107},
   {category:"Digital Pianos",brand:"Roland",model:"F701",series:"Upright Pianos",price:"RM6,990",image:[["Contemporary Black",gal+"f701-cb_angle_gal.jpg","RM6,990"],["Light Oak",gal+"f701-la_angle_gal.jpg","RM7,690",bench],["White",gal+"f701-wh_angle_gal.jpg","RM6,990"]],features:features701},
   {category:"Digital Pianos",brand:"Roland",model:"F107",series:"Upright Pianos",price:"RM4,990",image:gal+"f107_angle_left_open_gal.jpg",features:features107},
 
   // Digital Pianos: Portable (each option is: name, photo, price, note)
-  {category:"Digital Pianos",brand:"Roland",model:"FP-40",series:"Portable Pianos",price:"RM3,550",image:[["Black - Top Unit",gal+"fp-40-bk_angle_music_rest_gal.jpg","RM3,550"],["Black - Fullset",gal+"fp-40-bk_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench],["White - Top Unit",gal+"fp-40-wh_angle_music_rest_gal.jpg","RM3,550"],["White - Fullset",gal+"fp-40-wh_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench]],features:['88 weighted keys','Built-in speakers','Portable design for home or on the go','Headphone practice','Available as Top Unit or Fullset']},
-  {category:"Digital Pianos",brand:"Roland",model:"FP-10",series:"Portable Pianos",price:"RM3,090",image:[["Top Unit",gal+"fp-10_angle2_gal.jpg","RM3,090"],["Fullset",gal+"fp-10_angle_stand2_gal.jpg","RM3,890"]],features:['88 weighted keys with a realistic piano feel','SuperNATURAL piano sound','Compact and easy to move','Built-in speakers','Bluetooth MIDI for music apps','Headphone practice']},
-  {category:"Digital Pianos",brand:"Roland",model:"FP-E50",series:"Portable Pianos",price:"RM5,000",image:[["Top Unit",gal+"fp-e50_angle_music_rest.jpg","RM5,000"],["Fullset",gal+"fp-e50_angle_stand.jpg","RM5,990"]],features:['88 weighted keys','Wide range of sounds powered by ZEN-Core','Auto accompaniment for playing with a backing band','Microphone input with vocal effects','Built-in speakers','Bluetooth audio and MIDI']},
+  {category:"Digital Pianos",brand:"Roland",model:"FP-40",series:"Portable Pianos",price:"RM3,550",image:[["Black - Top Unit",gal+"fp-40-bk_angle_music_rest_gal.jpg","RM3,550"],["Black - Fullset",gal+"fp-40-bk_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench],["White - Top Unit",gal+"fp-40-wh_angle_music_rest_gal.jpg","RM3,550"],["White - Fullset",gal+"fp-40-wh_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench]],features:[panoReality,'88 weighted keys','Built-in speakers','Portable design for home or on the go','Headphone practice','Available as Top Unit or Fullset']},
+  {category:"Digital Pianos",brand:"Roland",model:"FP-10",series:"Portable Pianos",price:"RM3,090",image:[["Top Unit",gal+"fp-10_angle2_gal.jpg","RM3,090"],["Fullset",gal+"fp-10_angle_stand2_gal.jpg","RM3,890"]],features:[superN,'88 weighted keys with a realistic piano feel','Compact and easy to move','Built-in speakers','Bluetooth MIDI for music apps','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"FP-E50",series:"Portable Pianos",price:"RM5,000",image:[["Top Unit",gal+"fp-e50_angle_music_rest.jpg","RM5,000"],["Fullset",gal+"fp-e50_angle_stand.jpg","RM5,990"]],features:[fpE50Eng,'88 weighted keys','Auto accompaniment for playing with a backing band','Microphone input with vocal effects','Built-in speakers','Bluetooth audio and MIDI']},
   {category:"Digital Pianos",brand:"Roland",model:"GO:PIANO 88PX",series:"Portable Pianos",price:"RM2,000",image:gal+"gopiano_go-88px_angle_gal.jpg",features:['88 full-size keys','Lightweight and easy to carry','Built-in speakers','Ideal for beginners','Headphone practice']}
 ];
 
@@ -310,13 +331,19 @@ function photo(p){
   return `<div class="photo"><img src="${p.image || file+".jpg"}" data-file="${p.image ? "" : file}" onerror="nextImage(this)" alt="${p.brand} ${p.model}"></div>`;
 }
 
+// Tones box
+function toneBox(p){
+  if(!tones[p.model]) return "";
+  return `<div class="tones"><span>Tones</span><strong>${tones[p.model]}</strong></div>`;
+}
+
 function card(p){
   return `<article class="card">
     ${photo(p)}
     <div class="info">
       <div class="series">${p.series}</div>
       <h3>${p.brand} ${p.model}</h3>
-      ${tones[p.model] ? `<div class="tones">${tones[p.model]} tones</div>` : ""}
+      ${toneBox(p)}
       <ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
       ${p.price ? `<div class="price">${p.price}</div>` : ""}
       <div class="note">${p.note || ""}</div>
