@@ -147,6 +147,8 @@ const superNM = "Sound engine: SuperNATURAL Piano Modeling";
 const superN = "Sound engine: SuperNATURAL Piano";
 const panoReality = "Sound engine: Piano Reality";
 const fpE50Eng = "Sound engine: SuperNATURAL Piano + ZEN-Core";
+const vPiano = "Sound engine: V-Piano Modeling + SuperNATURAL";
+const rdZen = "Sound engine: SuperNATURAL Piano/E.Piano + ZEN-Core";
 
 // NUMBER OF TONES (a piano not listed here shows no tones box)
 const tones = {
@@ -167,7 +169,10 @@ const tones = {
   "FP-40":"305",
   "FP-10":"36",
   "FP-E50":"1,018",
-  "GO:PIANO 88PX":"296"
+  "GO:PIANO 88PX":"296",
+  "RD-08":"3,000+",
+  "RD-88EX":"3,000+",
+  "RD-2000EX":"1,113"
 };
 
 // Grand piano photos (GP-9 uses the same photos as GP-9M)
@@ -252,7 +257,12 @@ const products = [
   {category:"Digital Pianos",brand:"Roland",model:"FP-40",series:"Portable Pianos",price:"RM3,550",image:[["Black - Top Unit",gal+"fp-40-bk_angle_music_rest_gal.jpg","RM3,550"],["Black - Fullset",gal+"fp-40-bk_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench],["White - Top Unit",gal+"fp-40-wh_angle_music_rest_gal.jpg","RM3,550"],["White - Fullset",gal+"fp-40-wh_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench]],features:[panoReality,'88 weighted keys','Built-in speakers','Portable design for home or on the go','Headphone practice','Available as Top Unit or Fullset']},
   {category:"Digital Pianos",brand:"Roland",model:"FP-10",series:"Portable Pianos",price:"RM3,090",image:[["Top Unit",gal+"fp-10_angle2_gal.jpg","RM3,090"],["Fullset",gal+"fp-10_angle_stand2_gal.jpg","RM3,890"]],features:[superN,'88 weighted keys with a realistic piano feel','Compact and easy to move','Built-in speakers','Bluetooth MIDI for music apps','Headphone practice']},
   {category:"Digital Pianos",brand:"Roland",model:"FP-E50",series:"Portable Pianos",price:"RM5,000",image:[["Top Unit",gal+"fp-e50_angle_music_rest.jpg","RM5,000"],["Fullset",gal+"fp-e50_angle_stand.jpg","RM5,990"]],features:[fpE50Eng,'88 weighted keys','Auto accompaniment for playing with a backing band','Microphone input with vocal effects','Built-in speakers','Bluetooth audio and MIDI']},
-  {category:"Digital Pianos",brand:"Roland",model:"GO:PIANO 88PX",series:"Portable Pianos",price:"RM2,000",image:gal+"gopiano_go-88px_angle_gal.jpg",features:['88 full-size keys','Lightweight and easy to carry','Built-in speakers','Ideal for beginners','Headphone practice']}
+  {category:"Digital Pianos",brand:"Roland",model:"GO:PIANO 88PX",series:"Portable Pianos",price:"RM2,000",image:gal+"gopiano_go-88px_angle_gal.jpg",features:['88 full-size keys','Lightweight and easy to carry','Built-in speakers','Ideal for beginners','Headphone practice']},
+
+  // Digital Pianos: Stage
+  {category:"Digital Pianos",brand:"Roland",model:"RD-08",series:"Stage Pianos",price:"RM5,290",image:gal+"rd-08_top_gal.jpg",features:[rdZen,'88 weighted keys','Lightweight design for gigging','Layer and split sounds for live playing','USB connection to computer','Connect to an amplifier or headphones']},
+  {category:"Digital Pianos",brand:"Roland",model:"RD-88EX",series:"Stage Pianos",price:"RM6,990",image:gal+"rd-88_ex_top_gal.jpg",features:[rdZen,'88 weighted keys','Built-in speakers','Layer and split sounds for live playing','Microphone input','USB audio and MIDI']},
+  {category:"Digital Pianos",brand:"Roland",model:"RD-2000EX",series:"Stage Pianos",price:"RM14,990",image:gal+"rd-2000_ex_top_gal.jpg",features:[vPiano,'Flagship stage piano','88-key hybrid wooden keyboard for an authentic touch','Hands-on knobs and sliders for live control','Master keyboard controller functions','Connect to a PA, amplifier or headphones']}
 ];
 
 const $ = id => document.getElementById(id);
