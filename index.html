@@ -35,12 +35,18 @@
   .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
   .photo{position:relative;height:250px;padding:20px;display:flex;align-items:center;justify-content:center;color:#999;border-bottom:1px solid #eeece7}
   .photo img{width:100%;height:100%;object-fit:contain}
-  .carousel{padding:16px 50px 36px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+
+  /* Sliding carousel */
+  .carousel{padding:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+  .viewport{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+  .track{display:flex;height:100%;will-change:transform}
+  .slide{flex:0 0 100%;min-width:0;height:100%;padding:16px 50px 36px}
   .carousel img{-webkit-user-drag:none;-webkit-touch-callout:none}
-  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:1px solid #d5d3cd;background:#fff;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+  .arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:1px solid #d5d3cd;background:#fff;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
   .prev{left:10px}
   .next{right:10px}
-  .color{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:#6b7078}
+  .color{position:absolute;z-index:2;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:#6b7078}
+
   .info{padding:24px 28px}
   .series{font-size:13px;color:#7a6a52;text-transform:uppercase;letter-spacing:1px;font-weight:600}
   h3{margin:4px 0 16px;font-size:21px;font-weight:700;color:#1f2a3a}
@@ -284,42 +290,89 @@ function nextImage(img){
   else img.parentNode.textContent = "Photo coming soon";
 }
 
-// Colour slider (also changes the price and note for each colour)
+// SLIDING CAROUSEL
+// Move the strip of photos (position 0 and the last position are copies, used for looping)
+function moveTrack(box, position, animate, drag){
+  const track = box.querySelector(".track");
+  box.dataset.position = position;
+  track.style.transition = animate ? "transform .38s cubic-bezier(.22,.61,.36,1)" : "none";
+  track.style.transform = `translate3d(calc(${-position * 100}% + ${drag || 0}px),0,0)`;
+}
+
+// If the strip is resting on a copy, jump to the matching real photo without animation
+function fixLoop(box){
+  const count = box.querySelectorAll(".slide").length - 2;
+  const position = Number(box.dataset.position);
+  if(position === 0 || position === count + 1){
+    moveTrack(box, Number(box.dataset.index) + 1, false);
+    box.querySelector(".track").offsetWidth;
+  }
+}
+
+// Change colour or option (also changes the price and note)
 function slide(button, step){
-  const box = button.parentNode;
+  const box = button.closest(".carousel");
   const product = products.find(x => x.model === box.dataset.model);
   const colors = product.image;
-  const i = (Number(box.dataset.index) + step + colors.length) % colors.length;
+  fixLoop(box);
+  const current = Number(box.dataset.index);
+  const i = (current + step + colors.length) % colors.length;
   const card = box.closest(".card");
   box.dataset.index = i;
-  box.querySelector("img").src = colors[i][1];
-  box.querySelector("img").alt = box.dataset.model + " " + colors[i][0];
+  moveTrack(box, current + 1 + step, true);
   box.querySelector(".color").textContent = colors[i][0];
   if(colors[i][2] !== undefined) card.querySelector(".price").textContent = colors[i][2];
   card.querySelector(".info .note").textContent = colors[i][3] || product.note || "";
 }
 
-// Finger swipe for the colour slider (swipe left = next, swipe right = previous)
+$("catalog").addEventListener("transitionend", e => {
+  if(e.target.classList.contains("track")) fixLoop(e.target.closest(".carousel"));
+});
+
+// Finger swipe: the photo follows your finger, then glides into place
 let swipe = null;
+
 $("catalog").addEventListener("touchstart", e => {
   const box = e.target.closest(".carousel");
-  swipe = (box && e.touches.length === 1)
-    ? {box:box, x:e.touches[0].clientX, y:e.touches[0].clientY}
+  swipe = (box && e.touches.length === 1 && !e.target.closest(".arrow"))
+    ? {box:box, x:e.touches[0].clientX, y:e.touches[0].clientY, time:Date.now(), dx:0, direction:""}
     : null;
 }, {passive:true});
 
-$("catalog").addEventListener("touchend", e => {
+$("catalog").addEventListener("touchmove", e => {
   if(!swipe) return;
-  const dx = e.changedTouches[0].clientX - swipe.x;
-  const dy = e.changedTouches[0].clientY - swipe.y;
-  // only count a mostly sideways movement, so scrolling the page still works
-  if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
-    slide(swipe.box.querySelector(".next"), dx < 0 ? 1 : -1);
+  const dx = e.touches[0].clientX - swipe.x;
+  const dy = e.touches[0].clientY - swipe.y;
+
+  // decide once whether the finger is swiping sideways or scrolling the page
+  if(!swipe.direction){
+    if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    swipe.direction = Math.abs(dx) > Math.abs(dy) ? "side" : "scroll";
+    if(swipe.direction === "side") fixLoop(swipe.box);
   }
-  swipe = null;
+  if(swipe.direction !== "side") return;
+
+  const width = swipe.box.clientWidth;
+  swipe.dx = Math.max(-width, Math.min(width, dx));
+  moveTrack(swipe.box, Number(swipe.box.dataset.index) + 1, false, swipe.dx);
 }, {passive:true});
 
-$("catalog").addEventListener("touchcancel", () => { swipe = null; }, {passive:true});
+function endSwipe(cancelled){
+  if(!swipe) return;
+  if(swipe.direction === "side"){
+    const distance = Math.abs(swipe.dx);
+    const flick = distance > 25 && Date.now() - swipe.time < 250;
+    if(!cancelled && (flick || distance > swipe.box.clientWidth * 0.2)){
+      slide(swipe.box.querySelector(".next"), swipe.dx < 0 ? 1 : -1);
+    } else {
+      moveTrack(swipe.box, Number(swipe.box.dataset.index) + 1, true);
+    }
+  }
+  swipe = null;
+}
+
+$("catalog").addEventListener("touchend", () => endSwipe(false), {passive:true});
+$("catalog").addEventListener("touchcancel", () => endSwipe(true), {passive:true});
 
 // Update Series options based on Category & Brand
 function updateSeriesDropdown(){
@@ -353,9 +406,15 @@ function resetFilters(){
 
 function photo(p){
   if(Array.isArray(p.image)){
-    return `<div class="photo carousel" data-model="${p.model}" data-index="0">
+    // add a copy of the last photo at the start and of the first photo at the end, for looping
+    const strip = [p.image[p.image.length - 1], ...p.image, p.image[0]];
+    return `<div class="photo carousel" data-model="${p.model}" data-index="0" data-position="1">
+      <div class="viewport">
+        <div class="track" style="transform:translate3d(-100%,0,0)">
+          ${strip.map(c => `<div class="slide"><img src="${c[1]}" alt="${p.model} ${c[0]}" draggable="false"></div>`).join("")}
+        </div>
+      </div>
       <button class="arrow prev" aria-label="Previous option" onclick="slide(this,-1)">&#8249;</button>
-      <img src="${p.image[0][1]}" alt="${p.model} ${p.image[0][0]}">
       <button class="arrow next" aria-label="Next option" onclick="slide(this,1)">&#8250;</button>
       <span class="color">${p.image[0][0]}</span>
     </div>`;
