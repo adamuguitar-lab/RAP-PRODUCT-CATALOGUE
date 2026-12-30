@@ -39,13 +39,18 @@
   .whatsapp{position:fixed;right:24px;bottom:24px;width:60px;height:60px}
   .whatsapp img{width:100%;height:100%}
 
-  /* mobile view: same header layout as web, just smaller */
+  /* mobile view */
   @media (max-width:700px){
-    .wrap{padding:20px 16px}
-    header .wrap{flex-wrap:nowrap;gap:8px;padding:14px 16px}
-    .company{font-size:3.2vw}
+    .wrap{padding:18px 16px}
+    header .wrap{flex-wrap:nowrap;gap:0;padding:12px 4vw}
+    .company{font-size:3.3vw;white-space:nowrap}
     h1{font-size:5.2vw;letter-spacing:0;white-space:nowrap}
-    .logo{width:33vw;height:12.4vw}
+    .logo{flex-shrink:0;width:40vw;height:15vw;max-width:none;margin-right:-5vw}
+    .controls{gap:10px}
+    #search,#sort{flex:none;width:100%;min-width:0;font-size:16px}
+    #filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    #filters button{padding:10px 6px;font-size:14px}
+    h2{margin-top:8px;font-size:21px}
   }
 </style>
 </head>
