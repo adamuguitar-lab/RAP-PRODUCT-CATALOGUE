@@ -20,13 +20,11 @@
   .search-row{margin-bottom:16px}
   #search{width:100%;padding:14px 18px;font:inherit;font-size:16px;border:1px solid #d5d3cd;border-radius:6px;background:#fcfbf9;color:#2b2f36;outline:none;transition:border-color .2s}
   #search:focus{border-color:#1f2a3a;background:#fff}
-
   .dropdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .filter-group{display:flex;flex-direction:column;gap:6px}
   .filter-group label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a6a52}
   select{width:100%;padding:11px 14px;font:inherit;font-size:14px;font-weight:500;border:1px solid #d5d3cd;border-radius:6px;background:#fff;color:#2b2f36;cursor:pointer;outline:none;transition:border-color .2s}
   select:focus{border-color:#1f2a3a}
-
   .filter-status{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #eeece7;font-size:14px;color:#6b7078}
   .reset-btn{background:none;border:none;color:#d9534f;font-weight:700;cursor:pointer;padding:4px 8px;font-size:13px;border-radius:4px;display:none}
   .reset-btn:hover{background:#fdf2f2;text-decoration:underline}
@@ -49,6 +47,7 @@
   li{margin-bottom:8px}
   .price{margin-top:18px;font-size:22px;font-weight:800;color:#1f2a3a}
   .note{font-size:13px;color:#6b7078}
+  .empty{text-align:center;padding:40px 0;font-size:18px;color:#7a6a52}
   .whatsapp{position:fixed;right:24px;bottom:24px;width:60px;height:60px;z-index:99}
   .whatsapp img{width:100%;height:100%}
 
@@ -92,6 +91,7 @@
           <option value="All">All Categories</option>
           <option value="Amplifiers">Amplifiers</option>
           <option value="V-Drums">V-Drums</option>
+          <option value="Digital Pianos">Digital Pianos</option>
         </select>
       </div>
       <div class="filter-group">
@@ -137,49 +137,64 @@
 const gal = "https://static.roland.com/assets/images/products/gallery/";
 const prod = "https://static.roland.com/products/";
 
+// Grand piano photos (GP-9 uses the same photos as GP-9M)
+const gp9Black = prod+"gp-9m/images/gallery/gp-9_angle_open_gal.jpg";
+const gp9White = prod+"gp-9m/images/gallery/gp-9-pw_angle_open_gal.jpg";
+const gp6Black = prod+"gp-6/images/gallery/gp-6_angle_open_gal.jpg";
+const gp6White = prod+"gp-6/images/gallery/gp-6-pw_angle_open_gal.jpg";
+
+// Digital piano sub-categories
+const pianoTypes = ["Grand Pianos","Upright Pianos","Portable Pianos","Stage Pianos"];
+
 // ALL PRODUCTS DATABASE
 const products = [
   // BOSS Amplifiers
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-50 Gen 3",series:"Katana",watts:50,price:"RM1,800",image:prod+"katana_gen_3_series/images/katana-50/img_gallery_50_02.jpg",features:['50 watts, 1 x 12" custom speaker','Clean, Pushed, Crunch, Lead, Brown and Acoustic characters','Power Control for lower-volume playing','Built-in BOSS effects','Deep editing with BOSS Tone Studio','USB-C for recording','Optional Bluetooth adaptor support']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-50 EX Gen 3",series:"Katana",watts:50,price:"RM2,090",image:prod+"katana_gen_3_series/images/katana-50_ex/img_gallery_50_ex_01.jpg",features:['50 watts, 1 x 12" custom speaker','Expanded connections for stage use','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-100 Gen 3",series:"Katana",watts:100,price:"RM2,390",image:prod+"katana_gen_3_series/images/katana-100/img_gallery_100_01.jpg",features:['100 watts, 1 x 12" custom speaker','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio','USB-C for recording']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-100/212 Gen 3",series:"Katana",watts:100,price:"RM2,890",image:prod+"katana_gen_3_series/images/katana-100_212/img_gallery_100_212_01.jpg",features:['100 watts, 2 x 12" custom speakers','Full, wide sound for larger stages','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-Artist Gen 3",series:"Katana",watts:100,price:"RM3,500",image:prod+"katana_gen_3_series/images/katana_artist/img_gallery_artist_01.jpg",features:['100 watts, 1 x 12" Waza speaker','Premium cabinet design','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop and line output','Deep editing with BOSS Tone Studio']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-Artist Head Gen 3",series:"Katana",watts:100,price:"RM3,300",image:prod+"katana_gen_3_series/images/katana_artist_head/img_gallery_artist_head_01.jpg",features:['100-watt amplifier head','Artist-level features in a head format','Connects to external speaker cabinets','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Deep editing with BOSS Tone Studio']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA Head Gen 3",series:"Katana",watts:100,price:"RM2,290",image:prod+"katana_gen_3_series/images/katana_head/img_gallery_head_01.jpg",features:['100-watt amplifier head','Built-in 5" speaker for practice','Output for external speaker cabinets','Multiple amp characters with variations','Built-in BOSS effects','Deep editing with BOSS Tone Studio']},
-  {category:"Amplifiers",brand:"BOSS",model:"Nextone Artist",series:"Nextone",watts:80,price:"RM4,290",image:gal+"nextone_artist_angle_gal.jpg",features:['80 watts, 1 x 12" Waza speaker','Tube Logic design for tube-like response','Selectable power tube characters','Clean and Lead channels','Power Control for lower-volume playing','Built-in effects','Effects loop and line output']},
-  {category:"Amplifiers",brand:"BOSS",model:"Nextone Stage",series:"Nextone",watts:40,price:"RM3,090",image:gal+"nextone_stage_angle_gal.jpg",features:['40 watts, 1 x 12" speaker','Tube Logic design for tube-like response','Selectable power tube characters','Clean and Lead channels','Power Control for lower-volume playing','Built-in boost, delay and reverb']},
-  {category:"Amplifiers",brand:"BOSS",model:"CUBE Street II",series:"CUBE",watts:10,price:"RM2,090",image:[["Red",prod+"cube_street_2/image/cube_street_2_red_angle_gal.jpg"],["Black",prod+"cube_street_2/image/cube_street_2_angle_gal.jpg"]],features:['10 watts stereo, 2 x 6.5" speakers','Runs on AA batteries','Separate mic and guitar/instrument channels','Built-in effects and reverb','Aux input for backing tracks','Line output','Ideal for busking']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-MINI",series:"Portable",watts:7,price:"RM600",image:prod+"katana-mini/image/katana-mini_02_gal.jpg",features:['7 watts, 1 x 4" speaker','Brown, Crunch and Clean amp types','Three-band tone controls','Built-in delay','Runs on AA batteries','Aux input and headphone output']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA-MINI X",series:"Portable",watts:10,price:"RM900",image:prod+"katana-mini_x/image/katana-mini_x_angle_gal.jpg",features:['10-watt portable amplifier','Katana amp sounds in a compact body','Built-in effects','Rechargeable battery','Built-in tuner','Headphone output']},
-  {category:"Amplifiers",brand:"BOSS",model:"KATANA:GO",series:"Portable",watts:0,price:"RM690",image:prod+"katana-go/image/katana-go_gal_01.jpg",features:['Pocket-sized headphone amplifier','Katana amp sounds and BOSS effects','Bluetooth audio for playing along','Rechargeable battery','Built-in tuner and display','USB-C audio interface','BOSS Tone Studio app support']},
-  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Live LT",series:"Acoustic Singer",watts:60,price:"RM2,390",image:gal+"acoustic_singer_live_lt_angle_gal.jpg",features:['60-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Built-in ambience effects','Anti-feedback control','Line output','Ideal for singer-guitarists']},
-  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Live",series:"Acoustic Singer",watts:60,price:"RM3,190",image:gal+"acoustic_singer_live_D_gal.jpg",features:['60-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Vocal harmony effect','Built-in looper','Anti-feedback control','Line output']},
-  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Pro",series:"Acoustic Singer",watts:120,price:"RM4,390",image:gal+"acoustic_singer_pro_D_gal.jpg",features:['120-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Vocal harmony effect','Built-in looper','Anti-feedback control','Line outputs for connecting to a PA']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-50 Gen 3",series:"Katana",price:"RM1,800",image:prod+"katana_gen_3_series/images/katana-50/img_gallery_50_02.jpg",features:['50 watts, 1 x 12" custom speaker','Clean, Pushed, Crunch, Lead, Brown and Acoustic characters','Power Control for lower-volume playing','Built-in BOSS effects','Deep editing with BOSS Tone Studio','USB-C for recording','Optional Bluetooth adaptor support']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-50 EX Gen 3",series:"Katana",price:"RM2,090",image:prod+"katana_gen_3_series/images/katana-50_ex/img_gallery_50_ex_01.jpg",features:['50 watts, 1 x 12" custom speaker','Expanded connections for stage use','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-100 Gen 3",series:"Katana",price:"RM2,390",image:prod+"katana_gen_3_series/images/katana-100/img_gallery_100_01.jpg",features:['100 watts, 1 x 12" custom speaker','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio','USB-C for recording']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-100/212 Gen 3",series:"Katana",price:"RM2,890",image:prod+"katana_gen_3_series/images/katana-100_212/img_gallery_100_212_01.jpg",features:['100 watts, 2 x 12" custom speakers','Full, wide sound for larger stages','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop for external pedals','Deep editing with BOSS Tone Studio']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-Artist Gen 3",series:"Katana",price:"RM3,500",image:prod+"katana_gen_3_series/images/katana_artist/img_gallery_artist_01.jpg",features:['100 watts, 1 x 12" Waza speaker','Premium cabinet design','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Effects loop and line output','Deep editing with BOSS Tone Studio']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-Artist Head Gen 3",series:"Katana",price:"RM3,300",image:prod+"katana_gen_3_series/images/katana_artist_head/img_gallery_artist_head_01.jpg",features:['100-watt amplifier head','Artist-level features in a head format','Connects to external speaker cabinets','Multiple amp characters with variations','Power Control for lower-volume playing','Built-in BOSS effects','Deep editing with BOSS Tone Studio']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA Head Gen 3",series:"Katana",price:"RM2,290",image:prod+"katana_gen_3_series/images/katana_head/img_gallery_head_01.jpg",features:['100-watt amplifier head','Built-in 5" speaker for practice','Output for external speaker cabinets','Multiple amp characters with variations','Built-in BOSS effects','Deep editing with BOSS Tone Studio']},
+  {category:"Amplifiers",brand:"BOSS",model:"Nextone Artist",series:"Nextone",price:"RM4,290",image:gal+"nextone_artist_angle_gal.jpg",features:['80 watts, 1 x 12" Waza speaker','Tube Logic design for tube-like response','Selectable power tube characters','Clean and Lead channels','Power Control for lower-volume playing','Built-in effects','Effects loop and line output']},
+  {category:"Amplifiers",brand:"BOSS",model:"Nextone Stage",series:"Nextone",price:"RM3,090",image:gal+"nextone_stage_angle_gal.jpg",features:['40 watts, 1 x 12" speaker','Tube Logic design for tube-like response','Selectable power tube characters','Clean and Lead channels','Power Control for lower-volume playing','Built-in boost, delay and reverb']},
+  {category:"Amplifiers",brand:"BOSS",model:"CUBE Street II",series:"CUBE",price:"RM2,090",image:[["Red",prod+"cube_street_2/image/cube_street_2_red_angle_gal.jpg"],["Black",prod+"cube_street_2/image/cube_street_2_angle_gal.jpg"]],features:['10 watts stereo, 2 x 6.5" speakers','Runs on AA batteries','Separate mic and guitar/instrument channels','Built-in effects and reverb','Aux input for backing tracks','Line output','Ideal for busking']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-MINI",series:"Portable",price:"RM600",image:prod+"katana-mini/image/katana-mini_02_gal.jpg",features:['7 watts, 1 x 4" speaker','Brown, Crunch and Clean amp types','Three-band tone controls','Built-in delay','Runs on AA batteries','Aux input and headphone output']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA-MINI X",series:"Portable",price:"RM900",image:prod+"katana-mini_x/image/katana-mini_x_angle_gal.jpg",features:['10-watt portable amplifier','Katana amp sounds in a compact body','Built-in effects','Rechargeable battery','Built-in tuner','Headphone output']},
+  {category:"Amplifiers",brand:"BOSS",model:"KATANA:GO",series:"Portable",price:"RM690",image:prod+"katana-go/image/katana-go_gal_01.jpg",features:['Pocket-sized headphone amplifier','Katana amp sounds and BOSS effects','Bluetooth audio for playing along','Rechargeable battery','Built-in tuner and display','USB-C audio interface','BOSS Tone Studio app support']},
+  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Live LT",series:"Acoustic Singer",price:"RM2,390",image:gal+"acoustic_singer_live_lt_angle_gal.jpg",features:['60-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Built-in ambience effects','Anti-feedback control','Line output','Ideal for singer-guitarists']},
+  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Live",series:"Acoustic Singer",price:"RM3,190",image:gal+"acoustic_singer_live_D_gal.jpg",features:['60-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Vocal harmony effect','Built-in looper','Anti-feedback control','Line output']},
+  {category:"Amplifiers",brand:"BOSS",model:"Acoustic Singer Pro",series:"Acoustic Singer",price:"RM4,390",image:gal+"acoustic_singer_pro_D_gal.jpg",features:['120-watt acoustic amplifier','Separate vocal and guitar channels','Acoustic Resonance for natural pickup tone','Vocal harmony effect','Built-in looper','Anti-feedback control','Line outputs for connecting to a PA']},
 
   // Roland Amplifiers
-  {category:"Amplifiers",brand:"Roland",model:"CUBE-10GX",series:"CUBE",watts:10,price:"RM590",image:gal+"cube-10gx_angle_gal.jpg",features:['10 watts, 1 x 8" speaker','Compact and simple to use','Selectable amp tones','Built-in effects','CUBE Kit app support','Aux input for playing along','Headphone output']},
-  {category:"Amplifiers",brand:"Roland",model:"CUBE Street EX",series:"CUBE",watts:50,price:"RM3,290",image:gal+"cube_street_ex_angle_2_gal.jpg",features:['50 watts stereo, 2 x 8" speakers plus tweeters','Runs on AA batteries or AC adaptor','Four input channels for vocals and instruments','Built-in effects and reverb','Built-in tuner','Ideal for busking and small events']},
-  {category:"Amplifiers",brand:"Roland",model:"JC-22",series:"Jazz Chorus",watts:30,price:"RM2,590",image:gal+"jc-22_D_gal.jpg",features:['30 watts stereo, 2 x 6.5" speakers','Signature Jazz Chorus clean tone','Stereo chorus and vibrato','Built-in reverb and distortion','Stereo effects loop','Line and headphone output','Compact for home and studio']},
-  {category:"Amplifiers",brand:"Roland",model:"JC-40",series:"Jazz Chorus",watts:40,price:"RM3,790",image:gal+"jc_40_front_gal.jpg",features:['40 watts stereo, 2 x 10" speakers','Signature Jazz Chorus clean tone','Stereo chorus and vibrato','Built-in reverb and distortion','Stereo input and effects loop','Line and headphone output']},
-  {category:"Amplifiers",brand:"Roland",model:"JC-120",series:"Jazz Chorus",watts:120,price:"RM5,990",image:gal+"jc_120_front_gal.jpg",features:['120 watts stereo, 2 x 12" speakers','Iconic Jazz Chorus clean tone','Stereo chorus and vibrato','Two channels','Built-in reverb and distortion','Effects loop','A long-standing stage and studio favourite']},
-  {category:"Amplifiers",brand:"Roland",model:"Blues Cube Hot",series:"Blues Cube",watts:30,price:"",image:gal+"bluescube_hot_angle_1_gal.jpg",features:['30 watts, 1 x 12" speaker','Tube Logic design','Warm, touch-sensitive response','Power Control for lower-volume playing','Clean and Crunch channels','Boost and reverb','USB and line output']},
-  {category:"Amplifiers",brand:"Roland",model:"Blues Cube Stage",series:"Blues Cube",watts:60,price:"",image:gal+"blues_cube_stage_angle_gal.jpg",features:['60 watts, 1 x 12" speaker','Tube Logic design','Warm, touch-sensitive response','Power Control for lower-volume playing','Boost, tremolo and reverb','USB and line output']},
+  {category:"Amplifiers",brand:"Roland",model:"CUBE-10GX",series:"CUBE",price:"RM590",image:gal+"cube-10gx_angle_gal.jpg",features:['10 watts, 1 x 8" speaker','Compact and simple to use','Selectable amp tones','Built-in effects','CUBE Kit app support','Aux input for playing along','Headphone output']},
+  {category:"Amplifiers",brand:"Roland",model:"CUBE Street EX",series:"CUBE",price:"RM3,290",image:gal+"cube_street_ex_angle_2_gal.jpg",features:['50 watts stereo, 2 x 8" speakers plus tweeters','Runs on AA batteries or AC adaptor','Four input channels for vocals and instruments','Built-in effects and reverb','Built-in tuner','Ideal for busking and small events']},
+  {category:"Amplifiers",brand:"Roland",model:"JC-22",series:"Jazz Chorus",price:"RM2,590",image:gal+"jc-22_D_gal.jpg",features:['30 watts stereo, 2 x 6.5" speakers','Signature Jazz Chorus clean tone','Stereo chorus and vibrato','Built-in reverb and distortion','Stereo effects loop','Line and headphone output','Compact for home and studio']},
+  {category:"Amplifiers",brand:"Roland",model:"JC-40",series:"Jazz Chorus",price:"RM3,790",image:gal+"jc_40_front_gal.jpg",features:['40 watts stereo, 2 x 10" speakers','Signature Jazz Chorus clean tone','Stereo chorus and vibrato','Built-in reverb and distortion','Stereo input and effects loop','Line and headphone output']},
+  {category:"Amplifiers",brand:"Roland",model:"JC-120",series:"Jazz Chorus",price:"RM5,990",image:gal+"jc_120_front_gal.jpg",features:['120 watts stereo, 2 x 12" speakers','Iconic Jazz Chorus clean tone','Stereo chorus and vibrato','Two channels','Built-in reverb and distortion','Effects loop','A long-standing stage and studio favourite']},
+  {category:"Amplifiers",brand:"Roland",model:"Blues Cube Hot",series:"Blues Cube",price:"",image:gal+"bluescube_hot_angle_1_gal.jpg",features:['30 watts, 1 x 12" speaker','Tube Logic design','Warm, touch-sensitive response','Power Control for lower-volume playing','Clean and Crunch channels','Boost and reverb','USB and line output']},
+  {category:"Amplifiers",brand:"Roland",model:"Blues Cube Stage",series:"Blues Cube",price:"",image:gal+"blues_cube_stage_angle_gal.jpg",features:['60 watts, 1 x 12" speaker','Tube Logic design','Warm, touch-sensitive response','Power Control for lower-volume playing','Boost, tremolo and reverb','USB and line output']},
 
   // V-Drums
-  {category:"V-Drums",brand:"Roland",model:"VAD716",series:"VAD Acoustic Design",watts:0,price:"RM48,990",note:"Accessories not included",image:[["Satin Walnut",gal+"vad716-sw_front_gal.jpg"],["Gloss Natural",gal+"vad716-gn_front_gal.jpg"],["Gloss Ebony",gal+"vad716-ge_front_gal.jpg"],["Gloss Cherry",gal+"vad716-gc_front_gal.jpg"],["Pearl White",gal+"vad716-pw_front_gal.jpg"]],features:['Acoustic-style kit with wood shells','V71 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice','Suited to stage and studio']},
-  {category:"V-Drums",brand:"Roland",model:"VAD516",series:"VAD Acoustic Design",watts:0,price:"RM27,990",note:"Accessories not included",image:prod+"vad_series/images/vad516_angle_gal.jpg",features:['Acoustic-style kit with wood shells','V51 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice','Suited to stage and home']},
-  {category:"V-Drums",brand:"Roland",model:"VAD316",series:"VAD Acoustic Design",watts:0,price:"RM16,990",note:"Accessories not included",image:prod+"vad_series/images/vad316_angle_gal.jpg",features:['Acoustic-style kit with wood shells','V31 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD716",series:"TD Series",watts:0,price:"RM45,990",note:"Accessories not included",image:gal+"td716_front_gal.jpg",features:['V71 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD713",series:"TD Series",watts:0,price:"RM34,990",note:"Accessories not included",image:gal+"td713_front_gal.jpg",features:['V71 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD516",series:"TD Series",watts:0,price:"RM18,990",note:"Accessories not included",image:prod+"td516/images/td516_front_gal.jpg",features:['V51 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD513",series:"TD Series",watts:0,price:"RM13,990",note:"Accessories not included",image:prod+"td513/images/td513_front_gal.jpg",features:['V51 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD316",series:"TD Series",watts:0,price:"RM9,990",note:"Accessories not included",image:prod+"td316/images/td316_front_gal.jpg",features:['V31 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD313",series:"TD Series",watts:0,price:"RM8,190",note:"Accessories not included",image:prod+"td313/images/td313_front_gal.jpg",features:['V31 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD-07DMK2",series:"TD Series",watts:0,price:"RM4,490",note:"Accessories not included",image:prod+"td-07dmk2/images/td-07dmk2_back_gal.jpg",features:['Compact kit for home practice','Mesh drum pads','TD-07 series sound module','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD-07KV2",series:"TD Series",watts:0,price:"RM6,290",note:"Accessories not included",image:prod+"td-07kv2/images/td-07kv2_back_gal.jpg",features:['Compact kit for home practice','Mesh drum pads','TD-07 series sound module','Headphone practice']},
-  {category:"V-Drums",brand:"Roland",model:"TD-02K",series:"TD Series",watts:0,price:"RM2,290",note:"Accessories not included",image:gal+"td-02k_front_gal.jpg",features:['Entry-level compact kit','Rubber drum pads','TD-02 sound module','Built-in coaching functions','Headphone output','USB connection for MIDI']},
-  {category:"V-Drums",brand:"Roland",model:"TD-02KV",series:"TD Series",watts:0,price:"RM3,290",note:"Accessories not included",image:gal+"td-02kv_front_gal.jpg",features:['Entry-level compact kit','Mesh-head snare pad','TD-02 sound module','Built-in coaching functions','Headphone output','USB connection for MIDI']}
+  {category:"V-Drums",brand:"Roland",model:"VAD716",series:"VAD Acoustic Design",price:"RM48,990",note:"Accessories not included",image:[["Satin Walnut",gal+"vad716-sw_front_gal.jpg"],["Gloss Natural",gal+"vad716-gn_front_gal.jpg"],["Gloss Ebony",gal+"vad716-ge_front_gal.jpg"],["Gloss Cherry",gal+"vad716-gc_front_gal.jpg"],["Pearl White",gal+"vad716-pw_front_gal.jpg"]],features:['Acoustic-style kit with wood shells','V71 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice','Suited to stage and studio']},
+  {category:"V-Drums",brand:"Roland",model:"VAD516",series:"VAD Acoustic Design",price:"RM27,990",note:"Accessories not included",image:prod+"vad_series/images/vad516_angle_gal.jpg",features:['Acoustic-style kit with wood shells','V51 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice','Suited to stage and home']},
+  {category:"V-Drums",brand:"Roland",model:"VAD316",series:"VAD Acoustic Design",price:"RM16,990",note:"Accessories not included",image:prod+"vad_series/images/vad316_angle_gal.jpg",features:['Acoustic-style kit with wood shells','V31 sound module','Mesh drum heads','Electronic cymbals and hi-hat','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD716",series:"TD Series",price:"RM45,990",note:"Accessories not included",image:gal+"td716_front_gal.jpg",features:['V71 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD713",series:"TD Series",price:"RM34,990",note:"Accessories not included",image:gal+"td713_front_gal.jpg",features:['V71 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD516",series:"TD Series",price:"RM18,990",note:"Accessories not included",image:prod+"td516/images/td516_front_gal.jpg",features:['V51 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD513",series:"TD Series",price:"RM13,990",note:"Accessories not included",image:prod+"td513/images/td513_front_gal.jpg",features:['V51 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD316",series:"TD Series",price:"RM9,990",note:"Accessories not included",image:prod+"td316/images/td316_front_gal.jpg",features:['V31 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD313",series:"TD Series",price:"RM8,190",note:"Accessories not included",image:prod+"td313/images/td313_front_gal.jpg",features:['V31 sound module','Mesh drum pads','Electronic cymbals and hi-hat','Rack-mounted kit','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD-07DMK2",series:"TD Series",price:"RM4,490",note:"Accessories not included",image:prod+"td-07dmk2/images/td-07dmk2_back_gal.jpg",features:['Compact kit for home practice','Mesh drum pads','TD-07 series sound module','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD-07KV2",series:"TD Series",price:"RM6,290",note:"Accessories not included",image:prod+"td-07kv2/images/td-07kv2_back_gal.jpg",features:['Compact kit for home practice','Mesh drum pads','TD-07 series sound module','Headphone practice']},
+  {category:"V-Drums",brand:"Roland",model:"TD-02K",series:"TD Series",price:"RM2,290",note:"Accessories not included",image:gal+"td-02k_front_gal.jpg",features:['Entry-level compact kit','Rubber drum pads','TD-02 sound module','Built-in coaching functions','Headphone output','USB connection for MIDI']},
+  {category:"V-Drums",brand:"Roland",model:"TD-02KV",series:"TD Series",price:"RM3,290",note:"Accessories not included",image:gal+"td-02kv_front_gal.jpg",features:['Entry-level compact kit','Mesh-head snare pad','TD-02 sound module','Built-in coaching functions','Headphone output','USB connection for MIDI']},
+
+  // Digital Pianos: Grand (each colour is: name, photo, price)
+  {category:"Digital Pianos",brand:"Roland",model:"GP-9M",series:"Grand Pianos",price:"RM88,000",image:[["Polished Black",gp9Black,"RM88,000"],["Polished White",gp9White,"RM93,000"]],features:['Flagship digital grand piano','Moving keys for self-playing performances','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-9",series:"Grand Pianos",price:"RM45,990",image:[["Polished Black",gp9Black,"RM45,990"],["Polished White",gp9White,"RM47,990"]],features:['Premium digital grand piano','PureAcoustic Piano Modeling sound','Hybrid Grand keyboard for an authentic touch','Multi-speaker system for immersive sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-6",series:"Grand Pianos",price:"RM24,990",image:[["Polished Black",gp6Black,"RM24,990"],["Polished White",gp6White,"RM25,990"]],features:['Elegant digital grand piano','PureAcoustic Piano Modeling sound','Responsive progressive hammer-action keyboard','Multi-speaker system for rich sound','Bluetooth audio and MIDI','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"GP-3",series:"Grand Pianos",price:"RM13,990",note:"Price for Polished Black",image:gal+"gp-3_angle_gal.jpg",features:['Compact digital grand piano','SuperNATURAL piano sound','Responsive progressive hammer-action keyboard','Built-in speaker system','Bluetooth audio and MIDI','Headphone practice']}
 ];
 
 const $ = id => document.getElementById(id);
@@ -187,44 +202,49 @@ const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const clean = t => t.toLowerCase().replace(/[^a-z0-9]/g,"");
 const numPrice = p => p ? (parseInt(p.replace(/[^0-9]/g,""),10)||0) : 0;
 
+// Heading for each group of products
+function sectionName(p){
+  if(p.category === "Amplifiers") return p.brand + " Amplifiers";
+  if(p.category === "Digital Pianos") return "Digital Pianos: " + p.series;
+  return p.category;
+}
+
 function nextImage(img){
   const next = {jpg:"png", png:"webp"}[img.src.split(".").pop()];
   if(next && img.dataset.file) img.src = img.dataset.file + "." + next;
   else img.parentNode.textContent = "Photo coming soon";
 }
 
+// Colour slider (also changes the price if the colour has its own price)
 function slide(button, step){
   const box = button.parentNode;
-  const p = products.find(x => x.model === box.dataset.model);
-  const colors = p.image;
+  const colors = products.find(x => x.model === box.dataset.model).image;
   const i = (Number(box.dataset.index) + step + colors.length) % colors.length;
   box.dataset.index = i;
   box.querySelector("img").src = colors[i][1];
   box.querySelector("img").alt = box.dataset.model + " " + colors[i][0];
   box.querySelector(".color").textContent = colors[i][0];
+  if(colors[i][2]) box.closest(".card").querySelector(".price").textContent = colors[i][2];
 }
 
-// Update Series options dynamically based on Category & Brand
+// Update Series options based on Category & Brand
 function updateSeriesDropdown(){
   const cat = $("filterCategory").value;
   const brand = $("filterBrand").value;
   const currentSeries = $("filterSeries").value;
-  
-  const eligible = products.filter(p => 
+
+  const eligible = products.filter(p =>
     (cat === "All" || p.category === cat) &&
     (brand === "All" || p.brand === brand)
   );
-  
-  const seriesSet = [...new Set(eligible.map(p => p.series))].filter(Boolean).sort();
-  
+
+  let seriesList = [...new Set(eligible.map(p => p.series))].sort();
+  // always show all four piano sub-categories
+  if(cat === "Digital Pianos" && brand !== "BOSS") seriesList = pianoTypes;
+
   $("filterSeries").innerHTML = `<option value="All">All Series</option>` +
-    seriesSet.map(s => `<option value="${s}">${s}</option>`).join("");
-    
-  if(seriesSet.includes(currentSeries)){
-    $("filterSeries").value = currentSeries;
-  } else {
-    $("filterSeries").value = "All";
-  }
+    seriesList.map(s => `<option value="${s}">${s}</option>`).join("");
+  $("filterSeries").value = seriesList.includes(currentSeries) ? currentSeries : "All";
 }
 
 function resetFilters(){
@@ -293,21 +313,17 @@ function render(){
 
   $("productCount").textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
 
-  // Section grouping
-  const sections = [...new Set(list.map(p => p.category === "Amplifiers" ? p.brand + " Amplifiers" : p.category))];
-  
   if(!list.length){
-    $("catalog").innerHTML = `<p style="text-align:center;padding:40px 0;font-size:18px;color:#7a6a52">No products found matching your criteria.</p>`;
+    const comingSoon = pianoTypes.includes(series) && !products.some(p => p.series === series);
+    $("catalog").innerHTML = `<p class="empty">${comingSoon ? "Products coming soon." : "No products found matching your criteria."}</p>`;
     return;
   }
 
-  $("catalog").innerHTML = sections.map(secTitle => {
-    const group = list.filter(p => (p.category === "Amplifiers" ? p.brand + " Amplifiers" : p.category) === secTitle);
-    return `<section>
-      <h2>${secTitle}</h2>
-      <div class="grid">${group.map(card).join("")}</div>
-    </section>`;
-  }).join("");
+  const sections = [...new Set(list.map(sectionName))];
+  $("catalog").innerHTML = sections.map(title => `<section>
+      <h2>${title}</h2>
+      <div class="grid">${list.filter(p => sectionName(p) === title).map(card).join("")}</div>
+    </section>`).join("");
 }
 
 $("search").oninput = render;
