@@ -145,7 +145,8 @@ const tones = {
   "LX-9":"", "LX-6":"", "LX-5":"", "Kiyola KF-20":"",
   "HP704":"324", "HP702":"324",
   "RP701":"324", "F701":"324",
-  "RP107":"", "F107":""
+  "RP107":"", "F107":"",
+  "FP-40":"", "FP-10":"", "FP-E50":"", "GO:PIANO 88PX":""
 };
 
 // Grand piano photos (GP-9 uses the same photos as GP-9M)
@@ -162,6 +163,7 @@ const features701 = ['88 weighted keys with a realistic piano feel','SuperNATURA
 const features107 = ['88 weighted keys with a realistic piano feel','SuperNATURAL piano sound','Built-in stereo speakers','Bluetooth connectivity','Headphone practice'];
 
 const bench = "Matching bench provided";
+const freeBench = "Free bench included";
 
 // ALL PRODUCTS DATABASE
 const products = [
@@ -223,7 +225,13 @@ const products = [
   {category:"Digital Pianos",brand:"Roland",model:"RP701",series:"Upright Pianos",price:"RM6,990",image:[["Dark Rosewood",gal+"rp701-dr_angle_gal.jpg","RM6,990"],["Contemporary Black",gal+"rp701-cb_angle_gal.jpg","RM6,990"],["Light Oak",gal+"rp701-la_angle_gal.jpg","RM7,690",bench],["White",gal+"rp701-wh_angle_gal.jpg","RM6,990"]],features:features701},
   {category:"Digital Pianos",brand:"Roland",model:"RP107",series:"Upright Pianos",price:"RM4,990",image:gal+"rp107_angle_left_open_gal.jpg",features:features107},
   {category:"Digital Pianos",brand:"Roland",model:"F701",series:"Upright Pianos",price:"RM6,990",image:[["Contemporary Black",gal+"f701-cb_angle_gal.jpg","RM6,990"],["Light Oak",gal+"f701-la_angle_gal.jpg","RM7,690",bench],["White",gal+"f701-wh_angle_gal.jpg","RM6,990"]],features:features701},
-  {category:"Digital Pianos",brand:"Roland",model:"F107",series:"Upright Pianos",price:"RM4,990",image:gal+"f107_angle_left_open_gal.jpg",features:features107}
+  {category:"Digital Pianos",brand:"Roland",model:"F107",series:"Upright Pianos",price:"RM4,990",image:gal+"f107_angle_left_open_gal.jpg",features:features107},
+
+  // Digital Pianos: Portable (each option is: name, photo, price, note)
+  {category:"Digital Pianos",brand:"Roland",model:"FP-40",series:"Portable Pianos",price:"RM3,550",image:[["Black - Top Unit",gal+"fp-40-bk_angle_music_rest_gal.jpg","RM3,550"],["Black - Fullset",gal+"fp-40-bk_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench],["White - Top Unit",gal+"fp-40-wh_angle_music_rest_gal.jpg","RM3,550"],["White - Fullset",gal+"fp-40-wh_angle_stand_pedal_unit_gal.jpg","RM4,600",freeBench]],features:['88 weighted keys','Built-in speakers','Portable design for home or on the go','Headphone practice','Available as Top Unit or Fullset']},
+  {category:"Digital Pianos",brand:"Roland",model:"FP-10",series:"Portable Pianos",price:"RM3,090",image:[["Top Unit",gal+"fp-10_angle2_gal.jpg","RM3,090"],["Fullset",gal+"fp-10_angle_stand2_gal.jpg","RM3,890"]],features:['88 weighted keys with a realistic piano feel','SuperNATURAL piano sound','Compact and easy to move','Built-in speakers','Bluetooth MIDI for music apps','Headphone practice']},
+  {category:"Digital Pianos",brand:"Roland",model:"FP-E50",series:"Portable Pianos",price:"RM5,000",image:[["Top Unit",gal+"fp-e50_angle_music_rest.jpg","RM5,000"],["Fullset",gal+"fp-e50_angle_stand.jpg","RM5,990"]],features:['88 weighted keys','Wide range of sounds powered by ZEN-Core','Auto accompaniment for playing with a backing band','Microphone input with vocal effects','Built-in speakers','Bluetooth audio and MIDI']},
+  {category:"Digital Pianos",brand:"Roland",model:"GO:PIANO 88PX",series:"Portable Pianos",price:"RM2,000",image:gal+"gopiano_go-88px_angle_gal.jpg",features:['88 full-size keys','Lightweight and easy to carry','Built-in speakers','Ideal for beginners','Headphone practice']}
 ];
 
 const $ = id => document.getElementById(id);
@@ -292,9 +300,9 @@ function resetFilters(){
 function photo(p){
   if(Array.isArray(p.image)){
     return `<div class="photo carousel" data-model="${p.model}" data-index="0">
-      <button class="arrow prev" aria-label="Previous colour" onclick="slide(this,-1)">&#8249;</button>
+      <button class="arrow prev" aria-label="Previous option" onclick="slide(this,-1)">&#8249;</button>
       <img src="${p.image[0][1]}" alt="${p.model} ${p.image[0][0]}">
-      <button class="arrow next" aria-label="Next colour" onclick="slide(this,1)">&#8250;</button>
+      <button class="arrow next" aria-label="Next option" onclick="slide(this,1)">&#8250;</button>
       <span class="color">${p.image[0][0]}</span>
     </div>`;
   }
